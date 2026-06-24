@@ -36,7 +36,8 @@ def get_embedding(text: str, model="text-embedding-ada-002", retries=3):
         try:
             resp = openai.embeddings.create(model=model, input=[text])
             return np.array(resp.data[0].embedding, dtype=np.float32)
-        except RateLimitError:
+        except RateLimitError as e:
+            st.error(f"Rate limit error: {e}")
             time.sleep(2**i)
         except OpenAIError as e:
             st.error(f"Embedding error: {e}")
