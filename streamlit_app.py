@@ -10,6 +10,9 @@ from bs4 import BeautifulSoup
 import time
 from openai import RateLimitError, OpenAIError
 import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ── CONFIG ─────────────────────────────────────────────
 openai.api_key = os.getenv("OPENAI_API_KEY")
