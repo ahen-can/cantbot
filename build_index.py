@@ -1,4 +1,10 @@
-#trying to embed content and not just page titles
+"""Build the search index from canarabank.com.
+
+Reads the sitemap, fetches each page, keeps the first SNIPPET_LEN
+characters of visible text, embeds it with OpenAI and saves a FAISS index
+plus the page URLs and snippets. Skips the build if the index files exist;
+delete them to rebuild.
+"""
 import os
 import xml.etree.ElementTree as ET
 import requests
@@ -9,19 +15,19 @@ import time
 import pickle
 import faiss
 from openai import RateLimitError, OpenAIError
+from dotenv import load_dotenv
 
-openai.api_key = os.getenv("OPENAI_API_KEY")
-if not openai.api_key:
-    raise RuntimeError("Missing OPENAI_API_KEY environment variable")
+load_dotenv()
 
 # ── CONFIG ─────────────────────────────────────────────
 openai.api_key = os.getenv("OPENAI_API_KEY")
 if not openai.api_key:
     raise RuntimeError("Missing OPENAI_API_KEY environment variable")
 SITEMAP_URL    = "https://canarabank.com/sitemap.xml"
-FAISS_FILE     = "index_v2.faiss"
-META_FILE      = "index_meta_v2.pkl"
+FAISS_FILE     = "index.faiss"
+META_FILE      = "index_meta.pkl"
 SNIPPET_LEN    = 500   # adjust snippet length to balance relevance vs cost
+EMBED_MODEL    = "text-embedding-ada-002"  # must match streamlit_app.py
 
 # ── UTILITIES ──────────────────────────────────────────
 def parse_sitemap(url: str) -> list[str]:
@@ -41,7 +47,7 @@ def fetch_snippet(url: str, timeout: int = 5) -> str:
     except Exception:
         return ""
 
-def get_embedding(text: str, model="text-embedding-ada-002", retries=3) -> np.ndarray:
+def get_embedding(text: str, model=EMBED_MODEL, retries=3) -> np.ndarray:
     for i in range(retries):
         try:
             resp = openai.embeddings.create(model=model, input=[text])
@@ -78,6 +84,6 @@ def build_index():
 
 if __name__ == "__main__":
     if os.path.exists(FAISS_FILE) and os.path.exists(META_FILE):
-        print("✅ Existing v2 index found—skipping rebuild.")
+        print("✅ Existing index found, skipping rebuild. Delete index.faiss and index_meta.pkl to rebuild.")
     else:
         build_index()
