@@ -1,7 +1,10 @@
-streamlit
-openai
-faiss-cpu
-numpy
-requests
-beautifulsoup4
-python-dotenv
+# App (Streamlit Cloud installs this file)
+streamlit==1.65.0
+openai==2.44.0
+faiss-cpu==1.14.3
+numpy==2.4.6
+python-dotenv==1.2.2
+
+# Only needed to rebuild the index (build_index.py)
+requests==2.34.2
+beautifulsoup4==4.15.0
