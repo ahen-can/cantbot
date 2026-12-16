@@ -2,7 +2,7 @@
 
 A small chatbot that answers questions about Canara Bank's products and services using text from the public canarabank.com website, and shows the pages it used.
 
-**Status:** built in May 2025 as a first retrieval-augmented generation (RAG) project. Fixed and tidied in December 2026. Not under active development.
+**Status:** a retrieval-augmented generation (RAG) project built in May 2025. Fixed and tidied in December 2026. Not under active development.
 
 **Live app:** https://canarabot.streamlit.app/ (Streamlit Community Cloud). The app sleeps when nobody uses it. If it shows a sleep screen, click the button to wake it and wait a minute.
 
